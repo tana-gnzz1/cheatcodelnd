@@ -221,12 +221,12 @@
 }
 
 /* Distribución en Móvil */
-.t1-ej1 { grid-template-columns: repeat(2, 1fr); }
-.t1-ej2 { grid-template-columns: 1fr; }
-.t2-ej1 { grid-template-columns: 1fr; }
-.t2-ej2 { grid-template-columns: 1fr; }
-.t3-ej1 { grid-template-columns: 1fr; }
-.t3-ej2 { grid-template-columns: 1fr; }
+.t1-ej1 { grid-template-columns: repeat(2, 1fr); }<!-- doscolumnas-->
+.t1-ej2 { grid-template-columns: 1fr; } <!-- unna  columnas-->
+.t2-ej1 { grid-template-columns: 1fr; }  <!-- una columnas-->
+.t2-ej2 { grid-template-columns: 1fr; } <!-- una columnas-->
+.t3-ej1 { grid-template-columns: 1fr; } <!-- una columnas-->
+.t3-ej2 { grid-template-columns: 1fr; }<!-- una columnas-->
 
 /* =====================================================
    EXAMEN - TABLET (768px)
@@ -235,17 +235,17 @@
     .caja-dinamica { background-color: lightcoral; }
 
     /* Tipo 1 */
-    .t1-ej2 { grid-template-columns: repeat(2, 1fr); }
-    .t1-foto { grid-column: 1 / -1; }
+    .t1-ej2 { grid-template-columns: repeat(2, 1fr); } <!-- dos cajas arriba-->
+    .t1-foto { grid-column: 1 / -1; }  <!-- foto abajo ,  ocupa todo el ancho-->
 
     /* Tipo 2 */
-    .t2-ej1 { grid-template-columns: repeat(2, 1fr); }
-    .t2-ej2 { grid-template-columns: repeat(3, 1fr); }
-    .t2-foto { grid-column: 1 / -1; }
+    .t2-ej1 { grid-template-columns: repeat(2, 1fr); } <!-- 2x2-->
+    .t2-ej2 { grid-template-columns: repeat(3, 1fr); }  <!-- 3 cajas en fila-->
+    .t2-foto { grid-column: 1 / -1; }     <!-- foto abajo ,  ocupa todo el ancho-->
 
     /* Tipo 3 */
     .t3-ej1 { grid-template-columns: repeat(2, 1fr); }
-    .t3-concerts { grid-column: 1 / -1; }
+    .t3-concerts { grid-column: 1 / -1; }  <!-- foto arria ,  ocupa todo el ancho-->
     .t3-ej2 { grid-template-columns: repeat(3, 1fr); }
     .t3-foto { grid-column: 1 / -1; }
 }
@@ -257,7 +257,7 @@
     .caja-dinamica { background-color: lightblue; }
 
     /* Tipo 1 */
-    .t1-ej2 { grid-template-columns: repeat(3, 1fr); }
+    .t1-ej2 { grid-template-columns: repeat(3, 1fr); } 
     .t1-foto { grid-column: auto; }
 
     /* Tipo 2 */
