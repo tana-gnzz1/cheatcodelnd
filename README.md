@@ -167,115 +167,113 @@
 </body>
 </html>
 ........................................................................................................
-
-/* ========================================== */
-/*      ESTILOS COMUNES A TODOS LOS MODELOS   */
-/* ========================================== */
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
+/* =====================================================
+   RESOLUCIÓN DEL EXAMEN (MÓVIL POR DEFECTO)
+   ===================================================== */
+.seccion-examen {
+    padding: 2rem 0;
+    background-color: white;
+    color: black;
     font-family: Georgia, serif;
 }
 
-.seccion-examen {
-    margin-bottom: 3rem;
+.seccion-examen .titulo {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: black;
 }
 
-.titulo {
-    text-align: center;
+.seccion-examen ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+}
+
+.seccion-examen ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
 }
 
 .grid-base {
     display: grid;
-    gap: 20px;         /* Requisito fijo: gap de 20px */
-    margin: 0 2rem;    /* Requisito fijo: margen lateral de 2rem */
+    gap: 20px;
+    margin: 0 2rem;
 }
 
 .caja {
-    background-color: lightblue; /* Color celeste por defecto (Escritorio) */
+    background-color: lightblue;
     padding: 1.2rem;
     text-align: left;
+    color: black;
+}
+
+/* Color en Móvil para los Ejercicios 1 */
+.caja-dinamica {
+    background-color: lightgreen;
 }
 
 .foto {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Evita que la foto se deforme */
+    object-fit: cover;
     display: block;
 }
 
-/* ========================================== */
-/*         ESCRITORIO (Por defecto)           */
-/* ========================================== */
+/* Distribución en Móvil */
+.t1-ej1 { grid-template-columns: repeat(2, 1fr); }
+.t1-ej2 { grid-template-columns: 1fr; }
+.t2-ej1 { grid-template-columns: 1fr; }
+.t2-ej2 { grid-template-columns: 1fr; }
+.t3-ej1 { grid-template-columns: 1fr; }
+.t3-ej2 { grid-template-columns: 1fr; }
 
-/* --- TIPO 1 --- */
-.t1-ej1 { grid-template-columns: repeat(2, 1fr); } /* 2 columnas */
-.t1-ej2 { grid-template-columns: repeat(3, 1fr); } /* 2 cajas + foto en fila */
+/* =====================================================
+   EXAMEN - TABLET (768px)
+   ===================================================== */
+@media (min-width: 768px) {
+    .caja-dinamica { background-color: lightcoral; }
 
-/* --- TIPO 2 --- */
-.t2-ej1 { grid-template-columns: repeat(3, 1fr); } /* 3 arriba */
-.t2-cyber { grid-column: 1 / -1; }                 /* Cybersecurity ocupa toda la fila de abajo */
-.t2-ej2 { grid-template-columns: repeat(2, 1fr); } /* 2x2 (Discover/Activities arriba, Food/Foto abajo) */
+    /* Tipo 1 */
+    .t1-ej2 { grid-template-columns: repeat(2, 1fr); }
+    .t1-foto { grid-column: 1 / -1; }
 
-/* --- TIPO 3 --- */
-.t3-ej1 { grid-template-columns: repeat(2, 1fr); } /* 2 arriba */
-.t3-tickets { grid-column: 1 / -1; }               /* Tickets ocupa toda la fila de abajo */
-.t3-ej2 { grid-template-columns: repeat(2, 1fr); } /* 2 columnas: Foto izquierda, 3 cajas derecha */
-.t3-foto { grid-row: span 3; }                     /* La foto se estira para igualar la altura de las 3 cajas */
+    /* Tipo 2 */
+    .t2-ej1 { grid-template-columns: repeat(2, 1fr); }
+    .t2-ej2 { grid-template-columns: repeat(3, 1fr); }
+    .t2-foto { grid-column: 1 / -1; }
 
+    /* Tipo 3 */
+    .t3-ej1 { grid-template-columns: repeat(2, 1fr); }
+    .t3-concerts { grid-column: 1 / -1; }
+    .t3-ej2 { grid-template-columns: repeat(3, 1fr); }
+    .t3-foto { grid-column: 1 / -1; }
+}
 
-/* ========================================== */
-/*           TABLET (hasta 1024px)            */
-/* ========================================== */
-@media (max-width: 1024px) {
-    /* Cambio de color a rojo/colorado en todos los Ejercicios 1 */
-    .caja-dinamica {
-        background-color: lightcoral;
-    }
+/* =====================================================
+   EXAMEN - ESCRITORIO (1024px)
+   ===================================================== */
+@media (min-width: 1024px) {
+    .caja-dinamica { background-color: lightblue; }
 
-    /* --- TIPO 1 --- */
-    /* t1-ej1 no cambia de columnas (sigue en 2) */
-    .t1-ej2 { grid-template-columns: repeat(2, 1fr); } /* 2 cajas arriba */
-    .t1-foto { grid-column: 1 / -1; }                  /* Foto ocupa todo el ancho abajo */
+    /* Tipo 1 */
+    .t1-ej2 { grid-template-columns: repeat(3, 1fr); }
+    .t1-foto { grid-column: auto; }
 
-    /* --- TIPO 2 --- */
-    .t2-ej1 { grid-template-columns: repeat(2, 1fr); } /* Pasa a 2x2 */
-    .t2-cyber { grid-column: auto; }                   /* Quitamos el ancho completo */
-    .t2-ej2 { grid-template-columns: repeat(3, 1fr); } /* 3 cajas arriba */
-    .t2-foto { grid-column: 1 / -1; }                  /* Foto ocupa todo el ancho abajo */
+    /* Tipo 2 */
+    .t2-ej1 { grid-template-columns: repeat(3, 1fr); }
+    .t2-cyber { grid-column: 1 / -1; }
+    .t2-ej2 { grid-template-columns: repeat(2, 1fr); }
+    .t2-foto { grid-column: auto; }
 
-    /* --- TIPO 3 --- */
-    .t3-concerts { grid-column: 1 / -1; }              /* Concerts pasa a ocupar todo el ancho arriba */
-    .t3-tickets { grid-column: auto; }                 /* Tickets vuelve a ocupar 1 columna al lado de Artists */
-    .t3-ej2 { grid-template-columns: repeat(3, 1fr); } /* 3 cajas abajo */
-    .t3-foto { 
-        grid-row: auto;                                /* Quitamos el estirado vertical */
-        grid-column: 1 / -1;                           /* Foto ocupa todo el ancho arriba */
+    /* Tipo 3 */
+    .t3-concerts { grid-column: auto; }
+    .t3-tickets { grid-column: 1 / -1; }
+    .t3-ej2 { grid-template-columns: repeat(2, 1fr); }
+    .t3-foto {
+        grid-column: auto;
+        grid-row: span 3;
     }
 }
 
 
-/* ========================================== */
-/*            MÓVIL (hasta 600px)             */
-/* ========================================== */
-@media (max-width: 600px) {
-    /* Cambio de color a verde en todos los Ejercicios 1 */
-    .caja-dinamica {
-        background-color: lightgreen;
-    }
-
-    /* --- TIPO 1 --- */
-    /* OJO: En Tipo 1 Ej 1 siguen siendo 2 columnas en móvil, así que no tocamos .t1-ej1 */
-    .t1-ej2 { grid-template-columns: 1fr; }
-
-    /* --- TIPO 2 --- */
-    .t2-ej1 { grid-template-columns: 1fr; }
-    .t2-ej2 { grid-template-columns: 1fr; }
-
-    /* --- TIPO 3 --- */
-    .t3-ej1 { grid-template-columns: 1fr; }
-    .t3-ej2 { grid-template-columns: 1fr; }
-}
